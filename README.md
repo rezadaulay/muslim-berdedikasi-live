@@ -1,5 +1,7 @@
 # Muslim Berdedikasi Live
 
+Muslim Berdedikasi 9 brings participants together for Islamic learning sessions and reflection. On the final day, selected visitor reflections are shared on the event display, celebrating the experiences and lessons participants take away.
+
 A live testimonial platform for Muslim Berdedikasi 9. Visitors submit testimonials through a form, curators review submissions, and approved testimonials appear in rotation on a large display.
 
 ## Features
