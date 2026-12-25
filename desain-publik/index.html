@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bagikan kesanmu — Muslim Berdedikasi 9</title>
+  <link rel="stylesheet" href="assets/brand.css">
+  <link rel="stylesheet" href="form.css">
+  <script src="form.js" defer></script>
+</head>
+<body>
+  <header class="event">
+    <img class="event__photo" src="assets/suasana-acara.jpg" alt="" width="1800" height="1202">
+    <div class="event__identity">
+      <img class="event__logo" src="assets/logo-mb9.png" alt="" width="320" height="409">
+      <div>
+        <p class="event__name">Muslim<br>Berdedikasi 9</p>
+        <p class="event__detail">23–27 Desember 2026 · Medan</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page__content">
+      <div id="open">
+        <h1>Bagikan kesanmu</h1>
+        <form id="feedback" novalidate>
+          <fieldset id="fields" disabled>
+            <div class="field">
+              <label class="question" for="impression">Apa kesanmu selama mengikuti Muslim Berdedikasi kali ini?</label>
+              <p class="help" id="impression-help">Ceritakan satu hal yang berkesan buatmu. Maksimal 300 karakter.</p>
+              <textarea id="impression" rows="4" aria-describedby="impression-help impression-error" required></textarea>
+              <div class="field__meta">
+                <p class="error" id="impression-error" hidden></p>
+                <span class="count" id="count" aria-hidden="true">0 / 300</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="nickname" for="nickname">Nama panggilan <span>(opsional)</span></label>
+              <input id="nickname" type="text" autocomplete="nickname">
+            </div>
+
+            <div class="permission">
+              <label for="consent">
+                <input id="consent" type="checkbox" aria-describedby="consent-error" required>
+                <span>Saya setuju kesan saya dan nama panggilan, jika diisi, boleh ditampilkan di videotron pada hari terakhir Muslim Berdedikasi bila dipilih panitia.</span>
+              </label>
+              <p class="error" id="consent-error" hidden></p>
+            </div>
+
+            <button class="submit" type="submit">Kirim kesan</button>
+          </fieldset>
+        </form>
+      </div>
+
+      <section id="sent" class="message" tabindex="-1" hidden>
+        <h1>Terima kasih sudah berbagi kesan.</h1>
+        <p>Panitia akan membaca kirimanmu.</p>
+      </section>
+
+      <section id="closed" class="message" hidden>
+        <h1>Formulir sudah ditutup</h1>
+        <p>Terima kasih sudah mengikuti Muslim Berdedikasi.</p>
+      </section>
+
+      <p class="demo">Pratinjau desain. Jawaban tidak dikirim atau disimpan.</p>
+      <noscript><p class="demo">Aktifkan JavaScript untuk mencoba formulir.</p></noscript>
+    </div>
+  </main>
+</body>
+</html>

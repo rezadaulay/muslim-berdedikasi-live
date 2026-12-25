@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "createdAt": "2026-12-25T10:03:11.420Z",
+        "reason": "Agent: Roboto Mono ditetapkan untuk judul dan label pada slide Tipografi dan skala di Panduan Visual Muslim Berdedikasi 9."
+      }
+    ]
+  }
+}

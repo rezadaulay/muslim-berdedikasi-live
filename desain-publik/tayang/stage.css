@@ -1,0 +1,115 @@
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  background: #141414;
+}
+
+.stage {
+  position: relative;
+  width: min(100vw, 80svh);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.stage__testimony,
+.stage__idle {
+  position: absolute;
+  z-index: 1;
+  inset: 70% 0 0;
+  display: grid;
+  align-content: center;
+}
+
+.stage__testimony {
+  overflow: clip;
+}
+
+.stage__testimony::before,
+.stage__testimony::after,
+.stage__card {
+  position: absolute;
+  clip-path: polygon(0 0, calc(100% - 2.3cqw) 0, 100% 2.3cqw, 100% 100%, 0 100%);
+}
+
+.stage__testimony::before,
+.stage__testimony::after { content: ""; }
+
+.stage__testimony::before {
+  inset: .3cqw 8.6cqw 6cqw 8.6cqw;
+  background: var(--blue);
+}
+
+.stage__testimony::after {
+  inset: 1.45cqw 6.3cqw 4.4cqw 6.3cqw;
+  background: var(--lime);
+}
+
+.stage__card {
+  z-index: 1;
+  inset: 2.65cqw 4cqw 1.7cqw;
+  display: grid;
+  align-content: center;
+  gap: 1.05cqw;
+  padding: 1.6cqw 3.65cqw;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.stage__testimony h1 {
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  margin: 0;
+  font: 700 2.45cqw/1.2 var(--mono);
+  letter-spacing: -.025em;
+}
+
+.stage__testimony h1::before {
+  width: 2.1cqw;
+  height: .56cqw;
+  background: var(--blue);
+  content: "";
+}
+
+figure, blockquote { margin: 0; }
+
+blockquote {
+  max-width: 32ch;
+  font-size: 5.25cqw;
+  font-weight: 750;
+  line-height: 1.13;
+  letter-spacing: -.032em;
+  overflow-wrap: anywhere;
+}
+
+blockquote[data-length="medium"] { max-width: 38ch; font-size: 4.45cqw; }
+blockquote[data-length="long"] { max-width: none; font-size: 3.2cqw; line-height: 1.17; }
+
+figcaption {
+  margin-top: 1.25cqw;
+  font: 600 2.35cqw/1.2 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.stage__idle { padding: 0 5.2cqw 3.5cqw; }
+
+.stage__idle h1 {
+  margin: 0;
+  color: var(--lime);
+  font: 700 8cqw/.96 var(--mono);
+  letter-spacing: -.07em;
+}
+
+.stage__idle h1::before {
+  display: block;
+  width: 8cqw;
+  height: .68cqw;
+  margin-bottom: 2.2cqw;
+  background: var(--lime);
+  content: "";
+}

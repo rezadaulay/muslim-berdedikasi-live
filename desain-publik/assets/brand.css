@@ -1,0 +1,28 @@
+@font-face {
+  font-family: "Public Sans";
+  src: url("public-sans.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto Mono";
+  src: url("roboto-mono.woff2") format("woff2");
+  font-weight: 500 700;
+  font-display: swap;
+}
+
+:root {
+  --lime: #c5fa01;
+  --blue: #2150f5;
+  --ink: #2b2b2b;
+  --surface: #ececea;
+  --paper: #fafaf8;
+  --mono: "Roboto Mono", ui-monospace, monospace;
+  --sans: "Public Sans", system-ui, sans-serif;
+  font-family: var(--sans);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }

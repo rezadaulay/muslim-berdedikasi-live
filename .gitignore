@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.local-db/
+*.tsbuildinfo
+next-env.d.ts
+.netlify/
+.DS_Store
+
+.pnpm-store/
+
+supabase/.temp/
+
+.impeccable/hook.cache.json

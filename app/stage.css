@@ -1,0 +1,167 @@
+.stage-page {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  background: #141414;
+}
+
+.stage {
+  position: relative;
+  width: min(100vw, 177.7778svh);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  /* Only the upper 70% contains important content. */
+  background: #20211d url('/brand/cover-kajian-landscape.webp') top center / 100% 70% no-repeat;
+  color: #20211d;
+}
+
+.stage__brand {
+  position: absolute;
+  top: 18.5%;
+  left: 3%;
+  margin: 0;
+  color: #242520;
+  font: 700 2.15cqw/1.1 var(--mono);
+  letter-spacing: -.045em;
+}
+
+.stage__qr {
+  position: absolute;
+  z-index: 2;
+  left: 35.2%;
+  top: 26.5%;
+  width: 13.1%;
+  box-sizing: border-box;
+  padding: .5cqw;
+  background: #fffef7;
+  color: #20211d;
+  text-align: center;
+}
+
+.stage__qr-code { width: 100%; aspect-ratio: 1; }
+.stage__qr-code svg { display: block; width: 100%; height: 100%; }
+.stage__qr p {
+  margin: .2cqw 0 .1cqw;
+  font: 700 .95cqw/1.2 var(--mono);
+}
+
+.stage__sponsors {
+  position: absolute;
+  left: 0;
+  top: 70%;
+  width: 100%;
+  height: 30%;
+  object-fit: fill;
+}
+
+.stage__testimony,
+.stage__idle {
+  position: absolute;
+  z-index: 1;
+  inset: 12% 3% 31% 49%;
+  display: grid;
+  align-content: center;
+}
+
+.stage__testimony { overflow: clip; }
+
+.stage__testimony::before,
+.stage__testimony::after,
+.stage__card {
+  position: absolute;
+  clip-path: polygon(0 0, calc(100% - 1.1cqw) 0, 100% 1.1cqw, 100% 100%, 0 100%);
+}
+
+.stage__testimony::before,
+.stage__testimony::after { content: ""; }
+
+.stage__testimony::before {
+  inset: .2cqw 1.3cqw 1.4cqw 1.3cqw;
+  background: #353631;
+}
+
+.stage__testimony::after {
+  inset: .8cqw .7cqw 1cqw .7cqw;
+  background: #b5ef00;
+}
+
+.stage__card {
+  z-index: 1;
+  inset: 1.6cqw 0 .5cqw;
+  display: grid;
+  align-content: center;
+  gap: .8cqw;
+  padding: 1.4cqw 2.2cqw;
+  background: #fffef7;
+  color: #20211d;
+}
+
+.stage__testimony h1 {
+  display: flex;
+  align-items: center;
+  gap: .7cqw;
+  margin: 0;
+  font: 700 1.35cqw/1.2 var(--mono);
+  letter-spacing: -.025em;
+}
+
+.stage__testimony h1::before {
+  width: 1.2cqw;
+  height: .3cqw;
+  background: #79a600;
+  content: "";
+}
+
+figure, blockquote { margin: 0; }
+
+blockquote {
+  max-width: none;
+  font-size: 2.6cqw;
+  font-weight: 750;
+  line-height: 1.13;
+  letter-spacing: -.032em;
+  overflow-wrap: anywhere;
+}
+
+blockquote[data-length="medium"] { font-size: 2.3cqw; }
+blockquote[data-length="long"] { font-size: 1.8cqw; line-height: 1.2; }
+
+figcaption {
+  margin-top: .7cqw;
+  font: 600 1.35cqw/1.2 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.stage__idle { padding: 0 2.2cqw; }
+
+.stage__idle h1 {
+  margin: 0;
+  color: #242520;
+  font: 700 4.5cqw/.98 var(--mono);
+  letter-spacing: -.07em;
+}
+
+.stage__idle h1::before {
+  display: block;
+  width: 5cqw;
+  height: .4cqw;
+  margin-bottom: 1.2cqw;
+  background: #34352f;
+  content: "";
+}
+
+.stage__animate.stage__enter { animation: testimony-enter 240ms ease-out both; }
+.stage__animate.stage__exit { animation: testimony-exit 240ms ease-in both; }
+@keyframes testimony-enter {
+  from { opacity: 0; transform: translateX(1.2cqw); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes testimony-exit {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-1.2cqw); }
+}
+@media (prefers-reduced-motion: reduce) { .stage__animate { animation: none !important; } }
+.stage-preview { max-width: 600px; }
+.stage-preview .stage { width: 100%; }
