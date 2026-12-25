@@ -11,6 +11,7 @@ test('PostgreSQL intake, moderation, controls, snapshot and query plan', async (
     await db.exec(await readFile('supabase/migrations/20261225000200_text_limits.sql', 'utf8'));
     await db.exec(await readFile('supabase/migrations/20261225000300_queue_budget.sql', 'utf8'));
     await db.exec(await readFile('supabase/migrations/20261225000400_server_functions.sql', 'utf8'));
+    await db.exec(await readFile('supabase/migrations/20261225000500_delete_feedback.sql', 'utf8'));
     const query = async (sql, args = []) => (await db.query(sql, args)).rows;
     const token = randomUUID();
     assert.equal((await query('SELECT submit_feedback($1,$2,$3) AS r', [token,'Kesan pertama','Nisa']))[0].r, 'saved');
@@ -34,5 +35,13 @@ test('PostgreSQL intake, moderation, controls, snapshot and query plan', async (
          FROM submissions WHERE approved_at IS NOT NULL)
       ELSE NULL END AS queue FROM event_settings WHERE singleton`, ['0']);
     console.log('Snapshot: ' + snapshot.map(x => x['QUERY PLAN']).join('\n'));
+    const [before] = await query('SELECT stage_version FROM event_settings');
+    assert.equal((await query('SELECT delete_feedback($1) AS deleted', [item.id]))[0].deleted, true);
+    const [after] = await query('SELECT stage_version FROM event_settings');
+    assert.equal(Number(after.stage_version), Number(before.stage_version) + 1);
+    assert.equal((await query('SELECT delete_feedback($1) AS deleted', [item.id]))[0].deleted, false);
+    const [pending] = await query('SELECT id FROM submissions WHERE approved_at IS NULL LIMIT 1');
+    assert.equal((await query('SELECT delete_feedback($1) AS deleted', [pending.id]))[0].deleted, true);
+    assert.equal(Number((await query('SELECT stage_version FROM event_settings'))[0].stage_version), Number(after.stage_version));
   } finally { await db.close(); }
 });

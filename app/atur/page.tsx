@@ -10,6 +10,7 @@ export default function Curator() {
   const [email, setEmail] = useState(''), [password, setPassword] = useState('');
   const [error, setError] = useState(''), [busy, setBusy] = useState(false);
   const [edits, setEdits] = useState<Record<string,string>>({});
+  const [deleteId, setDeleteId] = useState<string | null>(null);
   async function load(cursor?: string) {
     const p = await api<Panel>('admin' + (cursor ? '?cursor=' + encodeURIComponent(cursor) : ''));
     setPanel(old => cursor && old ? { ...p, items: [...old.items, ...p.items] } : p);
@@ -19,7 +20,7 @@ export default function Curator() {
     setBusy(true); setError('');
     try { await fn(); } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
-  return <><header className="event"><img className="event__photo" src="/brand/suasana-acara.jpg" alt=""/>
+  return <><header className="event admin-event"><img className="event__photo" src="/brand/suasana-acara.jpg" alt=""/>
     <div className="event__identity"><img className="event__logo" src="/brand/logo-mb9.png" alt=""/><div><p className="event__name">Muslim<br/>Berdedikasi 9</p><p className="event__detail">Panel kurator</p></div></div></header>
     <main className="admin"><h1>Panel kurator</h1>
       {error && <p className="error" role="alert">{error}</p>}
@@ -45,10 +46,27 @@ export default function Curator() {
               <p><strong>Teks asli</strong></p><p className="original">{item.original_text}</p>
               <label>Versi tayang<textarea rows={4} value={value} onChange={e => setEdits(old => ({...old, [item.id]: e.target.value}))}/></label>
               <p className="review-meta">{graphemes(value)} / 300</p>
-              <div className="stage-preview"><StageCanvas><StageCard text={value} name={item.nickname}/></StageCanvas></div>
+              <details className="review-preview"><summary>Pratinjau tayangan</summary>
+                <div className="stage-preview"><StageCanvas><StageCard text={value} name={item.nickname}/></StageCanvas></div>
+              </details>
+              <div className="review-actions">
               <button disabled={busy || !value.trim() || graphemes(value)>300} onClick={() => void action(async () => {
                 await api('approve', { id: item.id, text: value }); setEdits(old => { const copy = {...old}; delete copy[item.id]; return copy; }); await load();
               })}>{item.approved_at ? 'Simpan versi tayang' : 'Setujui versi tayang'}</button>
+              <button className="delete-button" disabled={busy} onClick={() => setDeleteId(item.id)}>Hapus kiriman</button>
+              </div>
+              {deleteId === item.id && <div className="delete-confirm" role="group" aria-label="Konfirmasi hapus kiriman">
+                <p>Hapus kiriman ini secara permanen? Jika sudah disetujui, kiriman juga akan hilang dari tayangan.</p>
+                <div className="review-actions">
+                  <button className="delete-button" disabled={busy} onClick={() => void action(async () => {
+                    await api('delete', { id: item.id });
+                    setDeleteId(null);
+                    setEdits(old => { const copy = {...old}; delete copy[item.id]; return copy; });
+                    await load();
+                  })}>Ya, hapus</button>
+                  <button disabled={busy} onClick={() => setDeleteId(null)}>Batal</button>
+                </div>
+              </div>}
             </article>;
           })}
           {panel.next && <button disabled={busy} onClick={() => void action(() => load(panel.next!))}>Muat berikutnya</button>}

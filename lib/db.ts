@@ -39,6 +39,12 @@ async function connect(): Promise<Database> {
       await local.exec(sql);
       await local.query('INSERT INTO local_migrations(name) VALUES ($1)', ['server-functions']);
     }
+    const fifth = await local.query("SELECT name FROM local_migrations WHERE name = $1", ['delete-feedback']);
+    if (!fifth.rows.length) {
+      const sql = await readFile(path.join(process.cwd(), 'supabase/migrations/20261225000500_delete_feedback.sql'), 'utf8');
+      await local.exec(sql);
+      await local.query('INSERT INTO local_migrations(name) VALUES ($1)', ['delete-feedback']);
+    }
     return { query: async (sql, values = []) => (await local.query(sql, values)).rows as Row[] };
   }
   if (!process.env.DATABASE_URL) throw new Error('Database belum dikonfigurasi');

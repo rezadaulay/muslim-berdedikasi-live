@@ -16,3 +16,28 @@ button:disabled { cursor: wait; opacity: .65; }
 .review-meta { font: 500 13px/1.4 var(--mono); color: #50504c; }
 .original { white-space: pre-wrap; overflow-wrap: anywhere; }
 .stage-preview { width: 100%; margin: 12px 0; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin .review-actions button { width: auto; min-height: 40px; padding: 8px 12px; font-size: 14px; }
+.admin .review-actions .delete-button { background: transparent; color: #9a1b19; border-color: #9a1b19; }
+.delete-confirm { margin-top: 10px; padding: 10px; border: 1px solid #9a1b19; }
+.delete-confirm p { margin: 0 0 8px; font-size: 14px; line-height: 1.45; }
+.admin button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.admin-event { min-height: 72px; padding: 10px max(16px, calc((100vw - 728px) / 2)); }
+.admin-event .event__logo { width: 38px; }
+.admin-event .event__name { font-size: 17px; }
+.admin-event .event__detail { margin-top: 3px; }
+.admin { max-width: 760px; padding-top: 18px; }
+.admin h1 { font-size: clamp(25px, 4vw, 32px); margin-bottom: 14px; }
+.admin h1::before { width: 36px; height: 4px; margin-bottom: 8px; }
+.admin h2 { font-size: 18px; margin: 16px 0 8px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.controls h2, .controls .review-meta { flex-basis: 100%; margin: 0; }
+.admin .controls button { width: auto; min-height: 40px; padding: 8px 12px; font-size: 14px; }
+.review { margin: 8px 0; padding: 12px; }
+.review p { margin: 0 0 8px; }
+.review label { gap: 4px; }
+.review textarea { min-height: 80px; font-weight: 400; }
+.review-preview { margin: 8px 0; }
+.review-preview summary { cursor: pointer; color: #50504c; font-size: 14px; }
+.review-preview summary:focus-visible { outline: 2px solid var(--blue); }
+.review .review-actions button { margin-top: 0; }

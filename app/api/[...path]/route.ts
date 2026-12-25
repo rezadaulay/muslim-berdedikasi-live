@@ -12,6 +12,7 @@ const text = z.string().min(1).max(8192).refine(s => s.trim().length > 0 && Buff
 const name = z.string().trim().max(80).transform(s => s || null);
 const submission = z.object({ token: uuid, text, name, consent: z.literal(true) });
 const approval = z.object({ id: uuid, text });
+const deletion = z.object({ id: uuid });
 const control = z.object({ form: z.boolean().optional(), stage: z.boolean().optional() }).refine(x => x.form !== undefined || x.stage !== undefined);
 function sameOrigin(req: NextRequest) {
   const origin = req.headers.get('origin');
@@ -106,10 +107,15 @@ export async function POST(req: NextRequest, context: { params: Promise<{ path: 
       if (r.result !== 'saved') return json({ error: 'Kode kiriman sudah digunakan.' }, 409);
       return json({ ok: true }, 201);
     }
-    if (path === 'approve' || path === 'control') {
+    if (path === 'approve' || path === 'control' || path === 'delete') {
       if (!await authorized(req)) return json({ error: 'Silakan masuk kembali.' }, 401);
       const db = await database();
-      if (path === 'approve') {
+      if (path === 'delete') {
+        const parsed = deletion.safeParse(input);
+        if (!parsed.success) return json({ error: 'Kode kiriman tidak valid.' }, 400);
+        const [r] = await db.query('SELECT delete_feedback($1) AS deleted', [parsed.data.id]);
+        if (!r.deleted) return json({ error: 'Kiriman tidak ditemukan.' }, 404);
+      } else if (path === 'approve') {
         const parsed = approval.safeParse(input);
         if (!parsed.success) return json({ error: 'Kutipan harus 1–300 karakter.' }, 400);
         const [r] = await db.query('SELECT approve_feedback($1, $2) AS result', [parsed.data.id, parsed.data.text]);
