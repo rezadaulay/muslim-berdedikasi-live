@@ -5,15 +5,27 @@ import { StageCard } from '../../components/StageCard';
 import { StageCanvas } from '../../components/StageCanvas';
 type Item = { id: string; submitted_at: string; original_text: string; nickname: string | null; stage_text: string | null; approved_at: string | null };
 type Panel = { items: Item[]; next: string | null; settings: { form_open: boolean; stage_on: boolean } };
+type Tab = 'pending' | 'approved';
 export default function Curator() {
   const [panel, setPanel] = useState<Panel | null>(null), [ready, setReady] = useState(false);
   const [email, setEmail] = useState(''), [password, setPassword] = useState('');
   const [error, setError] = useState(''), [busy, setBusy] = useState(false);
   const [edits, setEdits] = useState<Record<string,string>>({});
   const [deleteId, setDeleteId] = useState<string | null>(null);
-  async function load(cursor?: string) {
-    const p = await api<Panel>('admin' + (cursor ? '?cursor=' + encodeURIComponent(cursor) : ''));
+  const [tab, setTab] = useState<Tab>('pending');
+  async function load(cursor?: string, status: Tab = tab) {
+    const query = new URLSearchParams({ status });
+    if (cursor) query.set('cursor', cursor);
+    const p = await api<Panel>('admin?' + query);
     setPanel(old => cursor && old ? { ...p, items: [...old.items, ...p.items] } : p);
+  }
+  function changeTab(next: Tab) {
+    if (next === tab || busy) return;
+    void action(async () => {
+      await load(undefined, next);
+      setTab(next);
+      setDeleteId(null);
+    });
   }
   useEffect(() => { load().catch(() => {}).finally(() => setReady(true)); }, []);
   async function action(fn: () => Promise<void>) {
@@ -38,7 +50,18 @@ export default function Curator() {
           <button disabled={busy} onClick={() => void action(async () => {await api('logout', {}); setPanel(null); setEdits({});})}>Keluar</button>
         </section>
         <section><h2>Antrean kiriman</h2>
-          {!panel.items.length && <p>Belum ada kiriman.</p>}
+          <div className="review-tabs" role="tablist" aria-label="Status kiriman" onKeyDown={e => {
+            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key) || busy) return;
+            e.preventDefault();
+            const next = e.key === 'Home' ? 'pending' : e.key === 'End' ? 'approved' : tab === 'pending' ? 'approved' : 'pending';
+            e.currentTarget.querySelector<HTMLButtonElement>('#tab-' + next)?.focus();
+            changeTab(next);
+          }}>
+            <button id="tab-pending" role="tab" aria-selected={tab === 'pending'} aria-controls="review-panel" tabIndex={tab === 'pending' ? 0 : -1} aria-disabled={busy} onClick={() => changeTab('pending')}>Menunggu</button>
+            <button id="tab-approved" role="tab" aria-selected={tab === 'approved'} aria-controls="review-panel" tabIndex={tab === 'approved' ? 0 : -1} aria-disabled={busy} onClick={() => changeTab('approved')}>Disetujui</button>
+          </div>
+          <div id="review-panel" role="tabpanel" aria-labelledby={'tab-' + tab} aria-busy={busy}>
+          {!panel.items.length && <p>{tab === 'pending' ? 'Tidak ada kiriman yang menunggu.' : 'Belum ada kiriman yang disetujui.'}</p>}
           {panel.items.map(item => {
             const value = edits[item.id] ?? item.stage_text ?? item.original_text;
             return <article className="review" key={item.id}>
@@ -52,7 +75,7 @@ export default function Curator() {
               <div className="review-actions">
               <button disabled={busy || !value.trim() || graphemes(value)>300} onClick={() => void action(async () => {
                 await api('approve', { id: item.id, text: value }); setEdits(old => { const copy = {...old}; delete copy[item.id]; return copy; }); await load();
-              })}>{item.approved_at ? 'Simpan versi tayang' : 'Setujui versi tayang'}</button>
+              })}>Simpan &amp; Tayangkan</button>
               <button className="delete-button" disabled={busy} onClick={() => setDeleteId(item.id)}>Hapus kiriman</button>
               </div>
               {deleteId === item.id && <div className="delete-confirm" role="group" aria-label="Konfirmasi hapus kiriman">
@@ -70,6 +93,7 @@ export default function Curator() {
             </article>;
           })}
           {panel.next && <button disabled={busy} onClick={() => void action(() => load(panel.next!))}>Muat berikutnya</button>}
+          </div>
         </section>
       </>}
     </main></>;

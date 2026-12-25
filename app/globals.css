@@ -41,3 +41,6 @@ button:disabled { cursor: wait; opacity: .65; }
 .review-preview summary { cursor: pointer; color: #50504c; font-size: 14px; }
 .review-preview summary:focus-visible { outline: 2px solid var(--blue); }
 .review .review-actions button { margin-top: 0; }
+.review-tabs { display: flex; gap: 4px; margin: 0 0 10px; border-bottom: 1px solid #b8b8b0; }
+.admin .review-tabs button { width: auto; min-height: 40px; padding: 8px 14px; background: transparent; border: 0; border-bottom: 3px solid transparent; text-align: center; font-size: 14px; }
+.admin .review-tabs button[aria-selected="true"] { border-bottom-color: var(--ink); background: var(--lime); }

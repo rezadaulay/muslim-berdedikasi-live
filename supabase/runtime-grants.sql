@@ -6,4 +6,5 @@ GRANT SELECT (id, submitted_at, consent_at, original_text, nickname, stage_text,
 CREATE POLICY mb9_runtime_settings_read ON public.event_settings FOR SELECT TO mb9_runtime USING (true);
 CREATE POLICY mb9_runtime_submissions_read ON public.submissions FOR SELECT TO mb9_runtime USING (true);
 GRANT EXECUTE ON FUNCTION public.submit_feedback(uuid,text,text),
-  public.approve_feedback(uuid,text), public.set_event_control(boolean,boolean) TO mb9_runtime;
+  public.approve_feedback(uuid,text), public.set_event_control(boolean,boolean),
+  public.delete_feedback(uuid) TO mb9_runtime;

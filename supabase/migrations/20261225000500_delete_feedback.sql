@@ -1,4 +1,4 @@
-CREATE FUNCTION public.delete_feedback(p_id uuid)
+CREATE OR REPLACE FUNCTION public.delete_feedback(p_id uuid)
 RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public AS $$
 DECLARE was_approved boolean;
 BEGIN

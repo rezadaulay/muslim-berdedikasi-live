@@ -64,6 +64,8 @@ export async function GET(req: NextRequest, context: { params: Promise<{ path: s
     if (path === 'admin') {
       if (!await authorized(req)) return json({ error: 'Silakan masuk kembali.' }, 401);
       const cursor = req.nextUrl.searchParams.get('cursor');
+      const status = req.nextUrl.searchParams.get('status') || 'all';
+      if (!['all', 'pending', 'approved'].includes(status)) return json({ error: 'Status tidak valid.' }, 400);
       let stamp: string | null = null, id: string | null = null;
       if (cursor) {
         try {
@@ -73,7 +75,8 @@ export async function GET(req: NextRequest, context: { params: Promise<{ path: s
       }
       const rows = await db.query(`SELECT id, to_char(submitted_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS submitted_at, consent_at::text, original_text, nickname, stage_text, approved_at::text
         FROM submissions WHERE ($1::timestamptz IS NULL OR (submitted_at, id) < ($1::timestamptz, $2::uuid))
-        ORDER BY submitted_at DESC, id DESC LIMIT 21`, [stamp, id]);
+          AND ($3::text = 'all' OR ($3 = 'pending' AND approved_at IS NULL) OR ($3 = 'approved' AND approved_at IS NOT NULL))
+        ORDER BY submitted_at DESC, id DESC LIMIT 21`, [stamp, id, status]);
       const more = rows.length > 20;
       const items = rows.slice(0, 20);
       const last = items.at(-1);
