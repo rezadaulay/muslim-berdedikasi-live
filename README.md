@@ -4,6 +4,9 @@ Muslim Berdedikasi 9 brings participants together for Islamic learning sessions 
 
 A live testimonial platform for Muslim Berdedikasi 9. Visitors submit testimonials through a form, curators review submissions, and approved testimonials appear in rotation on a large display.
 
+**Event website:** [muslimberdedikasi.com](https://muslimberdedikasi.com)  
+**Live testimonial platform:** [review.muslimberdedikasi.com](https://review.muslimberdedikasi.com)
+
 ## Features
 
 - Visitor submission form accessible via QR code.
