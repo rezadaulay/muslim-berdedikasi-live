@@ -1,22 +1,22 @@
 # Muslim Berdedikasi Live
 
-Platform testimoni langsung untuk acara Muslim Berdedikasi 9. Pengunjung mengirim testimoni melalui formulir, kurator memoderasi kiriman, dan testimoni yang disetujui ditampilkan bergiliran pada videotron.
+A live testimonial platform for Muslim Berdedikasi 9. Visitors submit testimonials through a form, curators review submissions, and approved testimonials appear in rotation on a large display.
 
-## Fitur
+## Features
 
-- Formulir pengunjung dengan dukungan akses melalui kode QR.
-- Panel kurator untuk menyetujui atau menolak testimoni.
-- Layar videotron 16:9 dengan rotasi testimoni dan visual cadangan saat koneksi terganggu.
-- Kontrol penerimaan formulir dan penayangan yang terpisah.
-- Penyimpanan PostgreSQL dengan Supabase untuk deployment dan PGlite untuk pengembangan lokal.
+- Visitor submission form accessible via QR code.
+- Curator panel for approving or rejecting testimonials.
+- 16:9 display with rotating testimonials and a fallback visual when connectivity is interrupted.
+- Separate controls for accepting submissions and displaying testimonials.
+- PostgreSQL storage with Supabase for cloud deployments and PGlite for local development.
 
-## Teknologi
+## Tech stack
 
-Next.js 16, React 19, TypeScript, PostgreSQL, Supabase Auth, dan Netlify.
+Next.js 16, React 19, TypeScript, PostgreSQL, Supabase Auth, and Netlify.
 
-## Menjalankan secara lokal
+## Local development
 
-Prasyaratnya Node.js 24 dan pnpm 11.
+Requires Node.js 24 and pnpm 11.
 
 ```bash
 pnpm install
@@ -24,23 +24,23 @@ node scripts/local-setup.mjs
 pnpm dev
 ```
 
-Skrip setup membuat konfigurasi lokal di `.env.development.local`. Gunakan nilai `LOCAL_ADMIN_PASSWORD` di berkas tersebut untuk masuk sebagai kurator lokal.
+The setup script creates local configuration in `.env.development.local`. Use the `LOCAL_ADMIN_PASSWORD` value in that file to sign in as a local curator.
 
-| Halaman | Fungsi |
+| Route | Purpose |
 | --- | --- |
-| `/` | Layar videotron |
-| `/isi` | Formulir pengunjung |
-| `/atur` | Login dan moderasi kurator |
+| `/` | Live display |
+| `/isi` | Visitor submission form |
+| `/atur` | Curator login and moderation |
 
-## Konfigurasi cloud
+## Cloud configuration
 
-Salin nama variabel dari `.env.example` ke pengaturan environment hosting. Isi `DATABASE_URL`, `DATABASE_CA_CERT_BASE64`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `CURATOR_USER_ID`, dan `APP_ORIGIN` sesuai proyek. Gunakan sertifikat CA resmi Supabase untuk verifikasi TLS. Jangan mengaktifkan `LOCAL_MODE` di hosting.
+Add the variables listed in `.env.example` to your hosting environment settings. Set `DATABASE_URL`, `DATABASE_CA_CERT_BASE64`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `CURATOR_USER_ID`, and `APP_ORIGIN` for your project. Use the official Supabase CA certificate for TLS verification. Keep `LOCAL_MODE` disabled on hosting.
 
-Terapkan migrasi di `supabase/migrations` pada proyek Supabase yang dituju. Buat akun kurator melalui Supabase Auth dan gunakan ID pengguna tersebut pada konfigurasi. Untuk hak akses database minimum, siapkan peran runtime dan terapkan `supabase/runtime-grants.sql` sesuai konfigurasi database.
+Apply the migrations in `supabase/migrations` to your Supabase project. Create a curator account through Supabase Auth and use its user ID in the configuration. For least-privilege database access, prepare the runtime role and apply `supabase/runtime-grants.sql` to match your database configuration.
 
-Konfigurasi build Netlify tersedia di `netlify.toml`. Simpan kredensial di environment hosting dan hindari memasukkannya ke Git.
+Netlify build settings are included in `netlify.toml`. Store credentials in the hosting environment and keep them out of Git.
 
-## Pengujian
+## Testing
 
 ```bash
 pnpm typecheck
@@ -48,8 +48,8 @@ pnpm test
 pnpm build
 ```
 
-Dengan server lokal berjalan, gunakan `pnpm test:browser` dan `pnpm test:http`. Tes browser memerlukan Chrome lokal atau `CHROME_PATH`. Pengujian cloud memerlukan proyek uji khusus dan konfigurasi privat karena dapat mengubah status tayangan sementara.
+With the local server running, use `pnpm test:browser` and `pnpm test:http`. Browser tests require local Chrome or `CHROME_PATH`. Cloud tests require a dedicated test project and private configuration because they can temporarily change display settings.
 
-## Operasional acara
+## Event operations
 
-Sebelum acara, uji kode QR, pengiriman, moderasi, dan kontrol tayangan pada perangkat di lokasi. Ukur waktu pembaruan layar menggunakan jaringan venue.
+Before the event, test the QR code, submissions, moderation, and display controls on the venue devices. Measure display update latency on the venue network.
