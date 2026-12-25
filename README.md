@@ -38,7 +38,7 @@ The setup script creates local configuration in `.env.development.local`. Use th
 
 ## Cloud configuration
 
-Add the variables listed in `.env.example` to your hosting environment settings. Set `DATABASE_URL`, `DATABASE_CA_CERT_BASE64`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `CURATOR_USER_ID`, and `APP_ORIGIN` for your project. Use the official Supabase CA certificate for TLS verification. Keep `LOCAL_MODE` disabled on hosting.
+Add the variables listed in `.env.example` to your hosting environment settings. Set `DATABASE_URL`, `DATABASE_CA_CERT_BASE64`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `CURATOR_USER_ID`, and `APP_ORIGIN` for your project. For the production review site, set `APP_ORIGIN=https://review.muslimberdedikasi.com`. Configure the custom domain and HTTPS in Netlify and point its DNS record to the Netlify project. Use the official Supabase CA certificate for TLS verification. Keep `LOCAL_MODE` disabled on hosting.
 
 Apply the migrations in `supabase/migrations` to your Supabase project. Create a curator account through Supabase Auth and use its user ID in the configuration. For least-privilege database access, prepare the runtime role and apply `supabase/runtime-grants.sql` to match your database configuration.
 
